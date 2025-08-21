@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fitness Tick Sheet</title>
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <style>
+    :root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--muted:#475569;--accent:#0ea5e9;--ring:#cbd5e1;--soft:#eef2f7;}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;}
+    .container{max-width:960px;margin:0 auto;padding:24px}
+    .card{background:var(--card);border:1px solid var(--ring);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .space{height:12px}
+    h1{font-size:22px;margin:0 0 6px 0} h2{font-size:18px;margin:0 0 8px 0} h3{font-size:16px;margin:0 0 8px 0}
+    .small{font-size:12px;color:var(--muted)}
+    .btn{border:1px solid var(--ring);background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+    .btn:hover{background:#f8fafc}
+    select,input[type=checkbox]{font-size:14px;padding:6px}
+    .pill{background:var(--soft);border:1px solid var(--ring);padding:4px 8px;border-radius:999px;font-size:12px}
+    .list{display:grid;gap:8px}
+    .item{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ring);border-radius:12px;padding:10px;background:#fff}
+    footer{padding:16px 0;text-align:center;color:var(--muted);font-size:12px}
+    .grid{display:grid;gap:12px}
+    @media(min-width:800px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:1fr 1fr 1fr}}
+    .tip{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid var(--ring);padding:8px;border-radius:12px}
+    .muted{color:var(--muted)}
+    .badge{background:#e0f2fe;border:1px solid #bae6fd;color:#0369a1;border-radius:999px;padding:4px 8px;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="row" style="justify-content:space-between">
+      <div>
+        <h1>Fitness Tick Sheet</h1>
+        <div class="small">3‑week rolling plan • saved offline</div>
+      </div>
+      <div class="row">
+        <label class="small">Week</label>
+        <select id="weekSelect">
+          <option value="1">1 – Sessions A & B</option>
+          <option value="2">2 – Sessions C & D</option>
+          <option value="3">3 – Sessions E & F</option>
+        </select>
+        <button id="resetBtn" class="btn">Reset ticks</button>
+      </div>
+    </header>
+
+    <div class="space"></div>
+
+    <section class="card" id="motivationCard">
+      <div class="row" style="justify-content:space-between">
+        <h2>Motivation Backup</h2>
+        <button id="toggleMotivation" class="btn small">Hide</button>
+      </div>
+      <div id="motivationBody">
+        <ul class="small">
+          <li>2‑Minute Rule — start and momentum will follow.</li>
+          <li>Shrink the session — 5–10 min still counts.</li>
+          <li>Habit anchor — pair with coffee/teeth.</li>
+          <li>Future‑me check — how will I feel if I do/skip?</li>
+          <li>Protect the streak — something &gt; nothing.</li>
+        </ul>
+        <div class="space"></div>
+        <div class="tip">
+          <span class="small"><strong>Quick nudge:</strong> <span id="tipText"></span></span>
+          <button id="nextTip" class="btn small">Next tip</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="space"></div>
+
+    <section class="card">
+      <h2>This Week’s Strength Days</h2>
+      <div class="space"></div>
+      <div class="row">
+        <div class="row"><span class="small" style="min-width:80px">Session 1</span><select id="s1"></select></div>
+        <div class="row"><span class="small" style="min-width:80px">Session 2</span><select id="s2"></select></div>
+        <div class="pill" id="progressPill">Target: 7 • Done: 0</div>
+      </div>
+    </section>
+
+    <div class="space"></div>
+
+    <section class="card">
+      <h2>Weekly Checklist</h2>
+      <div class="space"></div>
+      <div id="checklist" class="list"></div>
+    </section>
+
+    <div class="space"></div>
+
+    <section class="card">
+      <h2>This Week’s Workouts</h2>
+      <div class="small muted">Do 2 sets per exercise. When it feels easy, move to 3.</div>
+      <div class="space"></div>
+      <div id="weekWorkouts" class="grid grid-2"></div>
+    </section>
+
+    <div class="space"></div>
+
+    <section class="card">
+      <h2>3‑Week Cycle Reference</h2>
+      <div class="space"></div>
+      <div id="ref" class="grid grid-3"></div>
+    </section>
+
+    <footer>Built for your plan • Mon–Fri 30 min walk • Sat–Sun 60 min walk • Strength ×2 weekly</footer>
+  </div>
+
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script type="module" src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
