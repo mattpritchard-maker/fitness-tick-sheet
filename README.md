@@ -1,31 +1,22 @@
-# Fitness Tick Sheet (PWA)
-Installable checklist app with a 3‑week rolling strength/mobility plan.
+# Fitness Tick Sheet (Full PWA)
+
+Installable checklist with a 3‑week rolling strength/mobility plan, weekly logging, and charts.
 
 ## Deploy to GitHub Pages
-1. Create a new repo on GitHub, e.g. `fitness-tick-sheet`.
-2. Upload all files from this folder (or push via git).
-3. In **Settings → Pages**:
+1. Create a new repo on GitHub, e.g. `fitness-tick-sheet` (public).
+2. Upload all files from this folder to the repo root (or push via Git).
+3. Go to **Settings → Pages**:
    - Source: **Deploy from a branch**
-   - Branch: **main** (or `master`), Folder: **/ (root)**
-4. Save. After it builds, your site will be live at:
-   `https://<your-username>.github.io/<repo-name>/`
+   - Branch: **main** (or master), Folder: **/ (root)**
+4. Save. Your site will be at: `https://<username>.github.io/<repo>/`
 
-### Local development (optional)
-You can serve locally with any static server, e.g. Python:
-```bash
-python3 -m http.server 8080
-```
-Then open http://localhost:8080
-
-## iPhone (iOS) install
-1. Open your site in **Safari**.
-2. Share → **Add to Home Screen**.
-3. Launch from the Home Screen. The app works offline and saves progress.
+## iPhone install
+Open your site in **Safari** → Share → **Add to Home Screen**. Runs offline; ticks & logs are saved locally.
 
 ## Files
-- `index.html` – UI layout
-- `app.js` – app logic (localStorage)
-- `manifest.json` – PWA manifest
-- `sw.js` – service worker for offline caching
+- `index.html` – layout, CSS, script tags
+- `app.js` – full React app (Plan/Stats tabs, weekly logs, Recharts charts)
+- `manifest.json` – PWA metadata
+- `sw.js` – offline cache
 - `icons/` – app icons
-- `.nojekyll` – disables Jekyll on GitHub Pages (so all files are served)
+- `.nojekyll` – makes GitHub Pages serve everything as-is
